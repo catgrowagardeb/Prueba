@@ -1,0 +1,110 @@
+loadstring(game:HttpGet("https://raw.githubusercontent.com/idkgimah/Eggrandomizer/refs/heads/main/Eggesp"))()
+-- Create GUI container
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "JadeHub"
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+-- Main background frame
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 400, 0, 300)
+MainFrame.Position = UDim2.new(0.5, -200, 0.5, -150)
+MainFrame.BackgroundColor3 = Color3.fromRGB(47, 47, 47)
+MainFrame.BorderSizePixel = 0
+MainFrame.Parent = ScreenGui
+
+-- Title bar
+local Title = Instance.new("TextLabel")
+Title.Text = "JADE HUB V3.1 - MADE BY andstefan."
+Title.Size = UDim2.new(1, 0, 0, 30)
+Title.BackgroundColor3 = Color3.fromRGB(47, 121, 47)
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.Font = Enum.Font.SourceSansBold
+Title.TextSize = 18
+Title.Parent = MainFrame
+
+-- Left panel
+local LeftPanel = Instance.new("Frame")
+LeftPanel.Size = UDim2.new(0, 150, 1, -40)
+LeftPanel.Position = UDim2.new(0, 10, 0, 40)
+LeftPanel.BackgroundColor3 = Color3.fromRGB(31, 31, 31)
+LeftPanel.BorderSizePixel = 0
+LeftPanel.Parent = MainFrame
+
+local features = {"TRADE FREEZE", "EGG RANDOMIZER", "MUTATION FINDER", "PET AGE LEVELER"}
+
+for i, text in ipairs(features) do
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(1, -20, 0, 30)
+	btn.Position = UDim2.new(0, 10, 0, (i - 1) * 35)
+	btn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+	btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	btn.Text = text
+	btn.Font = Enum.Font.SourceSans
+	btn.TextSize = 14
+	btn.Parent = LeftPanel
+end
+
+-- Right panel
+local RightPanel = Instance.new("Frame")
+RightPanel.Size = UDim2.new(0, 210, 1, -40)
+RightPanel.Position = UDim2.new(0, 180, 0, 40)
+RightPanel.BackgroundTransparency = 1
+RightPanel.Parent = MainFrame
+
+-- Username Label
+local userLabel = Instance.new("TextLabel")
+userLabel.Text = "ENTER USERNAME"
+userLabel.Size = UDim2.new(1, -20, 0, 20)
+userLabel.Position = UDim2.new(0, 10, 0, 0)
+userLabel.BackgroundTransparency = 1
+userLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+userLabel.Font = Enum.Font.SourceSansBold
+userLabel.TextSize = 14
+userLabel.TextXAlignment = Enum.TextXAlignment.Left
+userLabel.Parent = RightPanel
+
+-- Username input
+local usernameBox = Instance.new("TextBox")
+usernameBox.PlaceholderText = "Username here..."
+usernameBox.Size = UDim2.new(1, -20, 0, 30)
+usernameBox.Position = UDim2.new(0, 10, 0, 25)
+usernameBox.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+usernameBox.TextColor3 = Color3.fromRGB(0, 0, 0)
+usernameBox.Font = Enum.Font.SourceSans
+usernameBox.TextSize = 14
+usernameBox.Parent = RightPanel
+
+-- Toggle Buttons
+local toggles = {"TRADE FREEZE", "AUTO ACCEPT"}
+for i, toggleName in ipairs(toggles) do
+	local label = Instance.new("TextLabel")
+	label.Text = toggleName
+	label.Size = UDim2.new(0.6, -20, 0, 20)
+	label.Position = UDim2.new(0, 10, 0, 70 + (i - 1) * 50)
+	label.BackgroundTransparency = 1
+	label.TextColor3 = Color3.fromRGB(255, 255, 255)
+	label.Font = Enum.Font.SourceSans
+	label.TextSize = 14
+	label.TextXAlignment = Enum.TextXAlignment.Left
+	label.Parent = RightPanel
+
+	local toggle = Instance.new("TextButton")
+	toggle.Size = UDim2.new(0.3, 0, 0, 25)
+	toggle.Position = UDim2.new(0.65, 0, 0, 65 + (i - 1) * 50)
+	toggle.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+	toggle.Text = "OFF"
+	toggle.TextColor3 = Color3.fromRGB(255, 255, 255)
+	toggle.Font = Enum.Font.SourceSansBold
+	toggle.TextSize = 14
+	toggle.Parent = RightPanel
+
+	toggle.MouseButton1Click:Connect(function()
+		if toggle.Text == "OFF" then
+			toggle.Text = "ON"
+			toggle.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+		else
+			toggle.Text = "OFF"
+			toggle.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+		end
+	end)
+end
